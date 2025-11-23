@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Frase Aleatória Blue Sea AI</title>
+</head>
+<body>
+  <h1>Frase Aleatória</h1>
+  <button onclick="pegarFrase()">Nova Frase</button>
+  <p id="frase"></p>
+  <img id="imagem" width="300" style="display:none; margin-top:10px;"/>
+
+  <script>
+    async function pegarFrase() {
+      const res = await fetch('http://localhost:3000/frase');
+      const data = await res.json();
+      document.getElementById('frase').textContent = data.frase;
+      const img = document.getElementById('imagem');
+      img.src = data.imagem;
+      img.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
